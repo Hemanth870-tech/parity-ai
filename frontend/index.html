@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParityAI — Environment Failure Diagnosis & Verification</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>ParityAI</h1>
+        <p class="subtitle">Environment Comparison + Amazon Bedrock Diagnosis + Isolated Docker Verification</p>
+      </div>
+      <div class="badge">AWS Winter Hacks 2026</div>
+    </header>
+
+    <section class="controls card">
+      <div class="control-row">
+        <label for="scenario">Failure Scenario:</label>
+        <select id="scenario">
+          <option value="missing_db_host">Missing Config (DB_HOST missing in Prod)</option>
+          <option value="runtime_mismatch">Runtime Mismatch (Python 3.12 Dev vs 3.10 Prod)</option>
+        </select>
+        <button id="runBtn" onclick="runInvestigation()">Run Investigation</button>
+      </div>
+      <p id="statusMsg" class="status-msg"></p>
+    </section>
+
+    <div id="results" class="hidden">
+      <section class="grid-2">
+        <div class="card">
+          <h3>Executive Summary</h3>
+          <p id="summaryText"></p>
+          <div class="meta-row">
+            <span id="reportIdBadge" class="pill pill-neutral"></span>
+            <span id="aiSourceBadge" class="pill pill-blue"></span>
+            <span id="s3Badge" class="pill pill-neutral"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Error Logs Analyzed</h3>
+          <pre id="logsBox"></pre>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>1. Sanitized Environment Diff (Dev vs Prod)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Category</th>
+                <th>Development</th>
+                <th>Production</th>
+                <th>Policy</th>
+              </tr>
+            </thead>
+            <tbody id="diffBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>2. AI Root-Cause Hypotheses &amp; Isolated Docker Verification</h3>
+        <div id="hypothesesList" class="cards-stack"></div>
+      </section>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
